@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: k8s-monitoring-agent
+  labels:
+    app: monitoring-agent
+spec:
+  selector:
+    matchLabels:
+      name: monitoring-agent
+  template:
+    metadata:
+      labels:
+        name: monitoring-agent
+    spec:
+      containers:
+      - name: agent
+        image: busybox
+        args:
+        - /bin/sh
+        - -c
+        - "while true; do echo 'Monitoring node...'; echo hostname; sleep 10; done"
+        resources:
+          limits:
+            memory: 64Mi
+            cpu: 100m
+          requests:
+            memory: 32Mi
+            cpu: 50m

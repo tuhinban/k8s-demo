@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: k8s-server-deployment
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: k8s-server
+  template:
+    metadata:
+      labels:
+        app: k8s-server
+    spec:
+      containers:
+      - name: server
+        image: tuhinsban1986/k8s-server:v1
+        ports:
+        - containerPort: 5000
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: k8s-client-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: k8s-client
+  template:
+    metadata:
+      labels:
+        app: k8s-client
+    spec:
+      containers:
+      - name: client
+        image: tuhinsban1986/k8s-client:v1
+        env:
+        - name: SERVER_URL
+          value: "http://k8s-server-service:5000"
